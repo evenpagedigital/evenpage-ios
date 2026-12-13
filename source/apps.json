@@ -16,6 +16,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.1",
+          "buildVersion": "4",
+          "date": "2026-12-13T19:59:30Z",
+          "localizedDescription": "Full screen, and calls keep going in the background",
+          "downloadURL": "https://github.com/evenpagedigital/evenpage-ios/releases/download/build-4/Factory.ipa",
+          "size": 722204,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "1.0",
           "buildVersion": "3",
           "date": "2026-12-13T19:57:41Z",
@@ -41,10 +50,10 @@
           "NSSpeechRecognitionUsageDescription": "Factory uses on-device speech recognition for voice commands."
         }
       },
-      "version": "1.0",
-      "versionDate": "2026-12-13T19:57:41Z",
-      "downloadURL": "https://github.com/evenpagedigital/evenpage-ios/releases/download/build-3/Factory.ipa",
-      "size": 722205
+      "version": "1.1",
+      "versionDate": "2026-12-13T19:59:30Z",
+      "downloadURL": "https://github.com/evenpagedigital/evenpage-ios/releases/download/build-4/Factory.ipa",
+      "size": 722204
     }
   ],
   "news": []
