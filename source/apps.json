@@ -17,6 +17,15 @@
       "versions": [
         {
           "version": "1.0",
+          "buildVersion": "3",
+          "date": "2026-12-13T19:57:41Z",
+          "localizedDescription": "Full screen, and calls keep going in the background",
+          "downloadURL": "https://github.com/evenpagedigital/evenpage-ios/releases/download/build-3/Factory.ipa",
+          "size": 722205,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "1.0",
           "buildVersion": "1",
           "date": "2026-11-08T17:16:03Z",
           "localizedDescription": "go-live-1839f2462390403987b40a4dcd9b2b60",
@@ -33,9 +42,9 @@
         }
       },
       "version": "1.0",
-      "versionDate": "2026-11-08T17:16:03Z",
-      "downloadURL": "https://github.com/evenpagedigital/evenpage-ios/releases/download/build-1/Factory.ipa",
-      "size": 719530
+      "versionDate": "2026-12-13T19:57:41Z",
+      "downloadURL": "https://github.com/evenpagedigital/evenpage-ios/releases/download/build-3/Factory.ipa",
+      "size": 722205
     }
   ],
   "news": []
