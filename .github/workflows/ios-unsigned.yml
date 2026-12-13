@@ -1,4 +1,4 @@
-name: ios-unsigned-ipa
+﻿name: ios-unsigned-ipa
 run-name: Factory iOS - ${{ inputs.notes }}
 on:
   workflow_dispatch:
@@ -33,6 +33,8 @@ jobs:
           /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $APP_VERSION" "$PLIST"
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD_NUMBER" "$PLIST"
           /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string 'Factory uses the microphone for voice commands.'" "$PLIST" || true
+          /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes array" "$PLIST" || true
+          /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes:0 string audio" "$PLIST" || true
           /usr/libexec/PlistBuddy -c "Add :NSSpeechRecognitionUsageDescription string 'Factory uses on-device speech recognition for voice commands.'" "$PLIST" || true
       - name: Build unsigned IPA
         run: |
