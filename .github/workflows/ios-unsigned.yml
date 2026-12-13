@@ -17,7 +17,7 @@ jobs:
     runs-on: macos-15
     env:
       BUILD_NUMBER: ${{ github.run_number }}
-      APP_VERSION: "1.0"
+      APP_VERSION: "1.1"
       # Intended repository: evenpagedigital/evenpage-ios
       # SideStore: https://raw.githubusercontent.com/evenpagedigital/evenpage-ios/main/source/apps.json
     steps:
