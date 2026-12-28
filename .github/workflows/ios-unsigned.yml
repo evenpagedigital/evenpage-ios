@@ -1,5 +1,5 @@
 ﻿name: ios-unsigned-ipa
-run-name: Factory iOS - ${{ inputs.notes }}
+run-name: Factory iOS - ${{ inputs.notes || github.ref_name }}
 on:
   workflow_dispatch:
     inputs:
@@ -7,6 +7,10 @@ on:
         description: "What's new (shown in SideStore)"
         required: false
         default: "Factory update"
+  # A deploy key can push tags but can't press "Run workflow". test-*: build and check only, nothing is published.
+  # release-*: the full release; the tag's message becomes the notes and the tag must be the tip of main.
+  push:
+    tags: ["test-*", "release-*"]
 permissions:
   contents: write
 concurrency:
@@ -19,9 +23,23 @@ jobs:
       BUILD_NUMBER: ${{ github.run_number }}
       APP_VERSION: "1.2"
       # Intended repository: evenpagedigital/evenpage-ios
+      PUBLISH: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/release-') }}
       # SideStore: https://raw.githubusercontent.com/evenpagedigital/evenpage-ios/main/source/apps.json
     steps:
       - uses: actions/checkout@v4
+      - name: Release notes and tag check
+        if: env.PUBLISH == 'true'
+        env:
+          INPUT_NOTES: ${{ inputs.notes }}
+        run: |
+          NOTES="$INPUT_NOTES"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            git fetch -q --force origin main "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+            [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo "The release tag is not the tip of main"; exit 1; }
+            NOTES="$(git tag -l --format='%(contents:subject)' "$GITHUB_REF_NAME")"
+          fi
+          D="NOTES_$(uuidgen)"
+          { echo "NOTES<<$D"; echo "${NOTES:-Factory update}"; echo "$D"; } >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: npm install
@@ -46,15 +64,14 @@ jobs:
       - name: Sanity-check IPA
         run: python3 scripts/check_ipa.py Factory.ipa --expect-build "$BUILD_NUMBER"
       - name: Publish GitHub Release
+        if: env.PUBLISH == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          NOTES: ${{ inputs.notes }}
         run: |
           TAG="build-$BUILD_NUMBER"
           gh release create "$TAG" Factory.ipa --title "Factory $APP_VERSION ($BUILD_NUMBER)" --notes "$NOTES"
       - name: Regenerate SideStore source JSON
-        env:
-          NOTES: ${{ inputs.notes }}
+        if: env.PUBLISH == 'true'
         run: |
           python3 scripts/make_source.py \
             --source source/apps.json --ipa Factory.ipa \
@@ -63,8 +80,9 @@ jobs:
             --notes "$NOTES" --repo "$GITHUB_REPOSITORY"
           python3 scripts/validate_source.py source/apps.json
       - name: Commit source (served by raw.githubusercontent / Pages)
+        if: env.PUBLISH == 'true'
         run: |
           git config user.name "factory-bot"
           git config user.email "factory-bot@users.noreply.github.com"
           git add source/apps.json
-          git commit -m "source: build $BUILD_NUMBER" && git push
+          git commit -m "source: build $BUILD_NUMBER" && git push origin HEAD:main
