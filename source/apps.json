@@ -16,6 +16,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.2",
+          "buildVersion": "5",
+          "date": "2026-12-28T20:32:00Z",
+          "localizedDescription": "Opens the console on the Neo, so it works with the PC off",
+          "downloadURL": "https://github.com/evenpagedigital/evenpage-ios/releases/download/build-5/Factory.ipa",
+          "size": 722195,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "1.1",
           "buildVersion": "4",
           "date": "2026-12-13T19:59:30Z",
@@ -50,10 +59,10 @@
           "NSSpeechRecognitionUsageDescription": "Factory uses on-device speech recognition for voice commands."
         }
       },
-      "version": "1.1",
-      "versionDate": "2026-12-13T19:59:30Z",
-      "downloadURL": "https://github.com/evenpagedigital/evenpage-ios/releases/download/build-4/Factory.ipa",
-      "size": 722204
+      "version": "1.2",
+      "versionDate": "2026-12-28T20:32:00Z",
+      "downloadURL": "https://github.com/evenpagedigital/evenpage-ios/releases/download/build-5/Factory.ipa",
+      "size": 722195
     }
   ],
   "news": []
