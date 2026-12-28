@@ -10,6 +10,6 @@ Actions:
 6. Set VPN: Disconnect LocalDevVPN.
 7. Set VPN: Connect to **Tailscale**.
 8. Wait 5 seconds.
-9. Get Contents of URL: POST `https://desktop-03poelq.tailb5a5a1.ts.net/api/ios-heartbeat`, JSON body `build` = (text "current").
+9. Get Contents of URL: POST `https://neo.tailb5a5a1.ts.net/api/ios-heartbeat`, JSON body `build` = (text "current").
 Automation tab > New > Time of Day 4:00 AM, Daily > Run Immediately (turn OFF "Notify When Run") > Factory Refresh.
 Optional 2nd automation: When joining home Wi-Fi > same Shortcut > Run Immediately.

@@ -4,7 +4,7 @@ Build: push this folder to a PUBLIC GitHub repo (macOS runners free/unlimited fo
 run the "ios-unsigned-ipa" workflow, download the artifact, install the .ipa with SideStore (iloader on Windows).
 Phase 2 (native voice, from data\design_jobs\nativevoice2-20261101-2203): Swift plugin with WhisperKit STT + Silero VAD + barge-in; Kokoro bm_george stays on the PC.
 Caveats: unverified build (no Mac/CI run yet). Tailscale VPN and LocalDevVPN cannot both be on; switch to LocalDevVPN only to refresh.
-Repo must contain no secrets. Intended repository: `evenpagedigital/evenpage-ios`. Tailscale HTTPS serves the dashboard at `https://desktop-03poelq.tailb5a5a1.ts.net/` (no explicit port). Local HTTP port 8797 is not the phone HTTPS port.
+Repo must contain no secrets. Intended repository: `evenpagedigital/evenpage-ios`. Tailscale HTTPS serves the dashboard at `https://neo.tailb5a5a1.ts.net/` (no explicit port). Local HTTP port 8797 is not the phone HTTPS port.
 
 SideStore source (available after first successful build): `https://raw.githubusercontent.com/evenpagedigital/evenpage-ios/main/source/apps.json`.
 

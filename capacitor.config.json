@@ -1,4 +1,4 @@
 ﻿{"appId":"com.benmcclain.factoryconsole","appName":"Factory",
  "webDir":"www",
- "server":{"url":"https://desktop-03poelq.tailb5a5a1.ts.net/","cleartext":false},
+ "server":{"url":"https://neo.tailb5a5a1.ts.net/","cleartext":false},
  "ios":{"contentInset":"never","backgroundColor":"#0b0d10"}}

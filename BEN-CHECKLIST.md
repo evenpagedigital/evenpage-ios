@@ -31,6 +31,6 @@ Optional read-only check before step 3: `.\go-live.ps1 -DryRun` (no file/repo/wo
 - Free Apple ID: 3 apps incl. SideStore, 10 App IDs/week.
 
 ## Heartbeat
-POST **https://desktop-03poelq.tailb5a5a1.ts.net/api/ios-heartbeat**, JSON body `{"build":"current"}`. Use Tailscale after the SideStore refresh. No `:8797`: local HTTP port 8797 is not the Tailscale HTTPS port. The live no-port endpoint was verified by the parallel PC job; the earlier `:8797` URL failed.
+POST **https://neo.tailb5a5a1.ts.net/api/ios-heartbeat**, JSON body `{"build":"current"}`. Use Tailscale after the SideStore refresh. No `:8797`: local HTTP port 8797 is not the Tailscale HTTPS port. The live no-port endpoint was verified by the parallel PC job; the earlier `:8797` URL failed.
 
 Recurring jobs remain paused; this checklist does not enable any factory schedule. SideStore refreshes and iOS background execution are best-effort, not a guarantee of zero future intervention.
